@@ -1138,7 +1138,7 @@ function reponse(o) {
                 const text = String(e.target.result).replace(/^\uFEFF/, '');
                 const backup = JSON.parse(text);
                 if (!backup.data || !Array.isArray(backup.data)) throw new Error('format');
-                const imp = filtrerOpsValides(backup.data).map(normaliser);
+                const imp = filtrerOpsValides(backup.data).map(op => normaliser({ ...op, updatedAt: Date.now(), deleted: false }));
                 ignorees = backup.data.length - imp.length;
                 records = fusionner(records, imp);
                 refreshData();
